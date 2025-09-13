@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .toggle-mode {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .dark-mode {
+            background-color: #121212;
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: auto;
+            padding: 2rem;
+            border-radius: 8px;
+            background-color: #f6fff6;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #41966d;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* ✅ Fix password box layout */
+        .password-wrapper {
+            position: relative;
+            margin-top: 0.5rem;
+        }
+
+        .password-wrapper input {
+            width: 100%;
+            padding-right: 40px;
+            box-sizing: border-box;
+        }
+
+        .password-wrapper .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 18px;
+        }
+    </style>
+
+    <script>
+        function toggleMode() {
+            document.body.classList.toggle('dark-mode');
+            const icon = document.getElementById('mode-icon');
+            icon.innerText = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+        }
+
+        function togglePassword() {
+            const input = document.getElementById("password");
+            const icon = document.getElementById("toggle-icon");
+            if (input.type === "password") {
+                input.type = "text";
+                icon.innerText = "🙈";
+            } else {
+                input.type = "password";
+                icon.innerText = "👁️";
+            }
+        }
+    </script>
+</head>
+<body>
+<div class="toggle-mode" onclick="toggleMode()">
+    <span id="mode-icon">🌙</span>
+</div>
+
+<div class="container">
+    <h2>Register</h2>
+    <form th:action="@{/register/save}" th:object="${userDto}" method="post">
+
+        <label>Full Name:</label>
+        <input type="text" th:field="*{fullName}" required />
+
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" required />
+
+        <label>Course:</label>
+        <input type="text" th:field="*{course}" />
+
+        <label>Semester:</label>
+        <select th:field="*{semester}" required>
+            <option value="" disabled selected>Select Semester</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+        </select>
+
+        <label>Phone Number:</label>
+        <input type="text" th:field="*{phoneNumber}" />
+
+        <label>Gender:</label>
+        <select th:field="*{gender}" required>
+            <option value="" disabled selected>Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Password:</label>
+        <div class="password-wrapper">
+            <input type="password" th:field="*{password}" id="password" required />
+            <button type="button" class="toggle-password" onclick="togglePassword()">
+                <span id="toggle-icon">👁️</span>
+            </button>
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>
+        <a th:href="@{/login}">Already have an account? Login</a>
+    </p>
+</div>
+</body>
+</html>
+
+
+
+

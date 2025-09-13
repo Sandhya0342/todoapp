@@ -1,0 +1,38 @@
+package com.studentapp.todoapp.repository;
+
+import com.studentapp.todoapp.model.Task;
+import com.studentapp.todoapp.model.User;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+public interface TaskRepository extends JpaRepository<Task, Long> {
+    List<Task> findByUser(User user);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
